@@ -2,6 +2,18 @@
 
 Each version has an English and a Spanish section. / Cada versión tiene una sección en inglés y otra en español.
 
+## [1.1.1] - 2026-12-05
+
+### English
+
+#### Fixes
+- The scrollbar can be dragged, and clicking its track jumps to that point.
+
+### Español
+
+#### Correcciones
+- La barra de desplazamiento se puede arrastrar, y un clic en el riel salta a ese punto.
+
 ## [1.1.0] - 2026-11-25
 
 ### English

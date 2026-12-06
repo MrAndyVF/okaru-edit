@@ -10,6 +10,7 @@
 #include "ui/controls/box.h"
 #include "ui/controls/input.h"
 #include "ui/controls/label.h"
+#include "ui/controls/scrollbar.h"
 #include "ui/palette.h"
 
 #include <algorithm>
@@ -256,10 +257,12 @@ namespace okaru::editor {
     caret->setFill(colorSpecFromRole(ColorRole::Primary));
     m_caret = static_cast<Box*>(m_content->addChild(std::move(caret)));
 
-    auto thumb = std::make_unique<Box>();
-    thumb->setFill(colorSpecFromRole(ColorRole::OnSurfaceVariant, 0.35F));
-    thumb->setRadius(3.0F);
-    m_scrollThumb = static_cast<Box*>(addChild(std::move(thumb)));
+    // Barra común (la de Archivos y PDF): se arrastra, salta con clic en el riel y crece al pasar el ratón.
+    auto bar = std::make_unique<Scrollbar>();
+    bar->setOrientation(ScrollOrientation::Vertical);
+    bar->setZIndex(5);
+    bar->setOnScrollChanged([this](float offset) { setScrollY(offset); });
+    m_scrollbar = static_cast<Scrollbar*>(addChild(std::move(bar)));
   }
 
   EditorView::~EditorView() = default;
@@ -668,15 +671,13 @@ namespace okaru::editor {
       m_caret->setSize(2.0F, m_lineHeight - 4.0F);
     }
 
-    // Barra de desplazamiento (solo indicador).
+    // Barra de desplazamiento.
     const float content = static_cast<float>(m_rows.size()) * m_lineHeight + h * 0.5F;
-    const bool scrollable = content > h + 1.0F;
-    m_scrollThumb->setVisible(scrollable);
-    if (scrollable) {
-      const float thumb = std::max(24.0F, h * h / content);
-      m_scrollThumb->setPosition(w - 8.0F, (h - thumb) * (m_scrollY / std::max(1.0F, content - h)));
-      m_scrollThumb->setSize(5.0F, thumb);
-    }
+    const float thickness = m_scrollbar->reservedThickness();
+    m_scrollbar->setPosition(w - thickness, 0.0F);
+    m_scrollbar->setSize(thickness, h);
+    m_scrollbar->update(h, content, m_scrollY);
+    m_scrollbar->setVisible(content > h + 1.0F);
     markPaintDirty();
   }
 

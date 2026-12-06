@@ -15,6 +15,7 @@
 
 class Box;
 class InputArea;
+class Scrollbar;
 class Label;
 class Renderer;
 
@@ -159,7 +160,7 @@ namespace okaru::editor {
     Node* m_content = nullptr; // recorta el texto
     Box* m_currentLine = nullptr;
     Box* m_caret = nullptr;
-    Box* m_scrollThumb = nullptr;
+    Scrollbar* m_scrollbar = nullptr;
     std::vector<Box*> m_highlights; // selección, coincidencias y error
     std::vector<Label*> m_lineLabels;
     std::vector<Label*> m_numberLabels;
