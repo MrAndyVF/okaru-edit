@@ -814,7 +814,7 @@ namespace okaru::editor {
       return ui::button({
           .glyph = glyph,
           .selected = on,
-          .variant = on ? ButtonVariant::Secondary : ButtonVariant::Ghost,
+          .variant = ButtonVariant::Ghost,
           .tooltip = std::move(tooltip),
           .onClick = std::move(onClick),
       });
