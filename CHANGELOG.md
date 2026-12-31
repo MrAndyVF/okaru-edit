@@ -2,6 +2,18 @@
 
 Each version has an English and a Spanish section. / Cada versión tiene una sección en inglés y otra en español.
 
+## [1.1.2] - 2026-12-31
+
+### English
+
+#### Changes
+- Tabs share the whole width instead of leaving a gap at the end, and middle click closes one.
+
+### Español
+
+#### Cambios
+- Las pestañas se reparten todo el ancho en vez de dejar un hueco al final, y el clic central cierra una.
+
 ## [1.1.1] - 2026-12-05
 
 ### English
